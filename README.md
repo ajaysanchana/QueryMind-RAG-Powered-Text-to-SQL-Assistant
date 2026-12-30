@@ -1,13 +1,13 @@
-# 🗄️ SQL Chat — RAG-Enhanced Text-to-SQL Assistant
+#  SQL Chat — RAG-Enhanced Text-to-SQL Assistant
 
 A conversational interface for querying PostgreSQL databases using natural language. The system translates user questions into validated SQL queries, executes them, and returns human-readable answers — enhanced by few-shot examples retrieved via RAG.
 
 ---
 
-## 🗂 Project Structure
+##  Project Structure
 
 ```
-SQL_C_/
+/
 ├── app.py                  # Main Streamlit app entry point
 ├── chains.py               # LangChain chain definitions (SQL, answer, table selector)
 ├── config.py               # LLM setup and environment config
@@ -69,12 +69,12 @@ User Question
 
 ---
 
-## 🚀 Getting Started
+##  Getting Started
 
 ### 1. Clone the repository
 
 ```bash
-git clone <your-repo-url>
+git clone [<your-repo-url>](https://github.com/ajaysanchana/QueryMind-RAG-Powered-Text-to-SQL-Assistant)
 cd SQL_C_
 ```
 
@@ -120,7 +120,7 @@ streamlit run app.py
 
 ---
 
-## 🧠 Few-Shot RAG Enhancement
+## Few-Shot RAG Enhancement
 
 The system uses a local ChromaDB vector store populated with example question-SQL pairs stored in `rag/example_data.json`:
 
@@ -139,7 +139,7 @@ To add your own examples, edit `rag/example_data.json` and re-run `python rag/ve
 
 ---
 
-## 🛡️ SQL Validation
+## SQL Validation
 
 Before any query is executed, it passes through a three-layer validation pipeline:
 
@@ -160,7 +160,7 @@ LLM and embedding settings are in `config.py` and `rag/embeddings.py`.
 
 ---
 
-## 🧰 Tech Stack
+##  Tech Stack
 
 - **[LangChain](https://www.langchain.com/)** — Chain orchestration and prompt management
 - **[ChromaDB](https://www.trychroma.com/)** — Local vector store for few-shot examples
@@ -172,7 +172,7 @@ LLM and embedding settings are in `config.py` and `rag/embeddings.py`.
 
 ---
 
-## 📝 Notes
+##  Notes
 
 - The LLM is instructed to always double-quote PostgreSQL identifiers that contain capital letters to prevent case-folding issues.
 - The schema inspector automatically fetches column names, data types, and sample values to give the LLM rich context.
